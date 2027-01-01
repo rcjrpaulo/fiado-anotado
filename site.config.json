@@ -1,0 +1,31 @@
+{
+  "name": "Fiado Anotado",
+  "slug": "fiado-anotado",
+  "baseUrl": "https://rcjrpaulo.github.io/fiado-anotado",
+  "basePath": "/fiado-anotado",
+  "sourceUrl": "https://github.com/rcjrpaulo/fiado-anotado",
+  "androidId": "br.rcjrpaulo.fiadoanotado",
+  "themeColor": "#1f4e79",
+  "backgroundColor": "#f6f7f9",
+  "darkBackgroundColor": "#10161c",
+  "category": "BusinessApplication",
+  "contactEmail": "",
+  "price": "19,90",
+  "checkoutUrl": "",
+  "pix": {
+    "key": "",
+    "name": "",
+    "city": ""
+  },
+  "seller": {
+    "name": "",
+    "document": "",
+    "address": ""
+  },
+  "licensePublicKey": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "329SckBLHfo8QTsMEqZScyn60Fo6TIwBSkRs-LDEvxM",
+    "y": "rkDL_WebuLZMTzxNUkIntJFwHZyXnAfAew3YyHBshv8"
+  }
+}
