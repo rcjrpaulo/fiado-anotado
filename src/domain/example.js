@@ -21,7 +21,7 @@ export function addExample(state, today) {
   purchase('ex-1', 'ex-rosa', 20, 4590, 'Arroz, óleo e café', buildParts(4590, 1, addDays(today, 3)));
   purchase('ex-2', 'ex-rosa', 6, 1850, 'Pão e leite', buildParts(1850, 1, addDays(today, 3)));
   payment('ex-3', 'ex-rosa', 2, 3000, 'pix');
-  purchase('ex-4', 'ex-tiao', 40, 8700, 'Compras do mês', buildParts(8700, 1, ago(12)));
+  purchase('ex-4', 'ex-tiao', 40, 8700, 'Mantimentos do mês', buildParts(8700, 1, ago(12)));
   purchase('ex-5', 'ex-tiao', 8, 3200, 'Refrigerante e gelo', buildParts(3200, 1, addDays(today, 18)));
   purchase('ex-6', 'ex-marlene', 3, 10000, 'Kit de panelas', buildParts(10000, 3, addDays(today, 27)));
 }

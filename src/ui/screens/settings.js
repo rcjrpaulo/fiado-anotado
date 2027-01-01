@@ -120,7 +120,7 @@ const careSection = ({ config }) =>
       h('li', null, 'Use bloqueio de tela no celular e cuide do arquivo de backup.'),
       h('li', null, 'Cliente que pagou e não volta mais: apague o cadastro quando não precisar dele.')
     ),
-    h('p', null, h('a', { href: `${config.siteUrl}/guias/fiado-e-lgpd/` }, 'Ler o guia sobre os dados dos clientes'))
+    h('p', null, h('a', { href: `${config.siteUrl}/dados-dos-clientes/` }, 'Ler mais sobre os dados dos clientes'))
   );
 
 export const productSettings = lock => context => [

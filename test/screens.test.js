@@ -511,6 +511,8 @@ test('the PIN: turned on with care, kept out of the backup and turned off only w
   click('Baixar backup');
   await until(() => app.files.length === 1);
   const backup = app.files[0].bytes.toString();
+  assert.equal(JSON.parse(backup).data.lastBackup, today);
+  assert.equal(app.context.store.get().lastBackup, today); // the first screen stops reminding
   assert.ok(backup.includes('"Zé"'));
   assert.ok(!backup.includes(record.hash) && !backup.includes(record.salt));
 

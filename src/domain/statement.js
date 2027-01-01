@@ -86,16 +86,14 @@ function drawPix(doc, shop, cents) {
   const left = doc.margin + QR_SIZE + 6;
   const lines = [
     `Recebe: ${shop.pixName}`,
-    'Aponte a câmera do app do banco para o código ou copie o texto:',
-    ...wrapText(code, doc.width - QR_SIZE - 6, 8),
+    'Aponte a câmera do app do banco para o código.',
+    'Está vendo este extrato no próprio celular? Use o código copia e cola que veio na mensagem ou peça para a loja.',
   ];
   let y = top + 4;
-  lines
-    .flatMap(line => wrapText(line, doc.width - QR_SIZE - 6, 9))
-    .forEach(line => {
-      doc.pdf.text(line, left, y, { size: 9, fill: '#1f2937' });
-      y += 4.5;
-    });
+  for (const line of lines.flatMap(text => wrapText(text, doc.width - QR_SIZE - 6, 10))) {
+    doc.pdf.text(line, left, y, { size: 10, fill: '#1f2937' });
+    y += 5;
+  }
   doc.y = Math.max(top + QR_SIZE, y) + 4;
 }
 
