@@ -34,6 +34,14 @@ export function createProduct(lock) {
       ['anotar', 'Anotar'],
       ['fechamento', 'Caixa'],
     ],
+    sections: {
+      cliente: 'clientes',
+      editar: 'clientes',
+      cobrar: 'clientes',
+      corrigir: 'clientes',
+      receber: 'anotar',
+      mensagens: 'ajustes',
+    },
     screens: {
       '': dashboardScreen,
       clientes: customersScreen,
