@@ -23,7 +23,29 @@ The arrow points to what is imported. ESLint blocks the opposite (`no-restricted
   `context.store.update(state => …)` and then `context.render()` or `context.go('route')`.
 - **`src/site/`** turns `content/` into pages. `scripts/` touches disk, network and Chrome.
 
-__PRODUCT_LAYERS__
+## Modules of this product
+
+| File in `src/domain/` | What it decides |
+| --- | --- |
+| `state.js` | `parseState()`, limits of the free version |
+| `amount.js` | typed sum → cents, exact installments |
+| `schedule.js` | due dates: agreed day, months, "this week" |
+| `account.js` | statement, running balance, which purchases each payment settled |
+| `dashboard.js` | totals of the first screen, search, reminder of the backup |
+| `records.js` | add, reverse, correct and remove |
+| `messages.js` | templates, `{placeholders}`, amounts to ask for, harsh words |
+| `shop.js` | Pix key, what art. 42-A requires |
+| `closing.js`, `statement.js` | day and month, CSV, PDF |
+| `lock.js` | PIN: PBKDF2, wrong tries |
+| `example.js` | invented customers |
+
+`src/ui/screens/index.js` builds what the frame receives; `main.js` asks for the PIN before starting it. Balances are never
+stored: every screen calculates them from the entries.
+
+Storage keys: `fiado-anotado:data` (state), `fiado-anotado:pin` (salt, hash, tries) and `fiado-anotado:license` (frame).
+
+The frame does not tell the product when a backup is made, so `index.js` uses `files.exportAll`, which runs at that moment, to
+write `lastBackup`.
 
 ## Where to put new code
 

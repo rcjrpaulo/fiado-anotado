@@ -1,6 +1,8 @@
 # Fiado Anotado: guide for agents
 
-__ONE_PARAGRAPH: what it is, for whom, and the worst possible defect here.__
+A notebook for who sells on a tab in Brazil (corner shop, bar, salon, door-to-door): customers, purchases, payments,
+installments, balance, kind reminders on WhatsApp with Pix, statement in PDF and closing of the day. The worst possible defects
+here are a wrong balance (someone is charged what they do not owe) and a lost record (someone is never charged).
 
 Static site + offline web app (plain JavaScript, no framework) and a small Android shell that packages the same app.
 There is no server, database or login.
@@ -30,7 +32,12 @@ There is no server, database or login.
 6. **Honest sales**: no fake urgency, testimonial or counter. Sales only turn on with the legal data of the seller.
 7. **No production dependency.** A new tool goes into `devDependencies`, with an exact version.
 8. **The private license key and the signing key never enter the repository.**
-__PRODUCT_RESTRICTIONS__
+9. **Amounts are whole cents.** No `float` in a balance; typed text becomes cents only in `parseSum()`.
+10. **An entry is never edited or erased**: it is reversed and stays in the statement (`src/domain/records.js`). The only real
+    deletion is of the whole customer, for who asks to have the data removed.
+11. **A payment settles first what is due first.** The rule lives in `settle()`; changing it changes every balance already shown.
+12. **No interest, no fine, no CPF of customers, no list of debtors to share.** Ready-made texts never threaten (CDC, art. 42).
+13. **The PIN is not encryption and the app says so.** It is kept outside the state and never enters the backup.
 
 ## Language
 
