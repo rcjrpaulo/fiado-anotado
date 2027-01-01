@@ -1,12 +1,12 @@
 // Entry point of the app page.
-import { startApp } from './kit/app.js';
-import { LIMITS, LIMITS_TEXT, parseState } from '../domain/product.js';
-import { homeScreen } from './screens/home.js';
+import { readConfig, startApp } from './kit/app.js';
+import { safeStorage } from './kit/store.js';
+import { createProduct } from './screens/index.js';
+import { askPin, createPinStore, lockWhenAway } from './screens/lock.js';
 
-startApp({
-  parse: parseState,
-  limits: LIMITS,
-  limitsText: LIMITS_TEXT,
-  nav: [['', 'Anotações']],
-  screens: { '': homeScreen },
-});
+const config = readConfig();
+const storage = safeStorage();
+const lock = createPinStore(config.slug, storage);
+if (lock.get()) await askPin(document.getElementById('app'), lock, config.name);
+await startApp(createProduct(lock), { config, storage });
+lockWhenAway(lock);
