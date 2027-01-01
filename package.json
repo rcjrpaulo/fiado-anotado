@@ -2,7 +2,7 @@
   "name": "fiado-anotado",
   "version": "1.0.0",
   "private": true,
-  "description": "Template of the offline tools",
+  "description": "Offline notebook for shops that sell on a tab: balances, due dates and kind reminders, in Brazilian Portuguese",
   "type": "module",
   "engines": {
     "node": ">=22.22.1"
