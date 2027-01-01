@@ -19,7 +19,12 @@
   font-family: var(--font-title);
   font-size: clamp(1.3rem, 6.5vw, 2rem);
 }
+.page-total .tag {
+  margin-right: 0.3rem;
+  line-height: 1.3rem;
+}
 .app .main-actions {
+  align-items: stretch;
   margin-bottom: 1rem;
 }
 .main-actions .button {
@@ -280,6 +285,11 @@
 [hidden] {
   display: none !important;
 }
+@media (max-width: 30rem) {
+  .figures li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
 @media (max-width: 360px) {
   .app-nav a {
     font-size: 0.82rem;
@@ -321,4 +331,10 @@
   padding: 0.8rem 1rem;
   border-left: 3px solid var(--margin-line);
   background: var(--surface);
+}
+.is-site main > h2 {
+  margin-top: 2rem;
+}
+.is-site .features {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
 }

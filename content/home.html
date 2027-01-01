@@ -1,13 +1,55 @@
 ---
-title: Modelo: título da página inicial
-description: Descrição da página inicial do modelo, com o benefício principal e sem exagero.
-tagline: Uma frase curta que aparece na imagem de compartilhamento
+title: Fiado Anotado: caderneta de fiado no celular, com saldo e lembrete
+description: Anote compras e pagamentos, veja quem deve, o que venceu e mande um lembrete gentil no WhatsApp com Pix. Sem cadastro, e os dados ficam no seu celular.
+tagline: A caderneta de fiado que soma certo e cobra com gentileza
 ---
-<section class="hero">
-<h1>Título do modelo</h1>
-<p class="lead">Explicação em uma frase.</p>
-<p class="actions"><a class="button primary" href="{{link:/app/}}">Usar agora, sem cadastro</a></p>
+<section class="hero hero-grid">
+<div>
+<h1>A caderneta de fiado que não some, não rasga e não erra a soma</h1>
+<p class="lead">Para mercadinho, bar, salão, quem vende de porta em porta e quem vende para conhecidos. Anote a compra em poucos toques e saiba na hora quanto cada um deve.</p>
+<p class="actions"><a class="button primary" href="{{link:/app/}}">Abrir minha caderneta</a></p>
+<p class="hint">Sem cadastro. Tem um exemplo pronto para você mexer antes.</p>
+</div>
+<div class="paper" role="img" aria-label="Exemplo de conta: compra de 45,90, compra de 18,50, pagamento de 30,00, saldo de 34,40">
+<p class="title">Rosa do 12</p>
+<p><span>Arroz, óleo e café</span><span>45,90</span></p>
+<p><span>Pão e leite</span><span>18,50</span></p>
+<p><span>Pagou no Pix</span><span>- 30,00</span></p>
+<p class="sum"><span>Em aberto</span><span>34,40</span></p>
+<p><span>Vence dia 10</span></p>
+</div>
 </section>
-<ul class="features"><li><h2>Benefício</h2><p>Explicação.</p></li></ul>
-{{#sales}}<h2>Quanto custa</h2><p>A versão completa custa R$ {{price}}, pagamento único.</p>{{/sales}}
-{{^sales}}<h2>Quanto custa</h2><p>Nada. Todos os recursos estão liberados.</p>{{/sales}}
+
+<ul class="features">
+<li><h2>Anotar é rápido</h2><p>Escolha o cliente e digite nas teclas grandes. Vários itens? O teclado soma: 5,50 + 3,00.</p></li>
+<li><h2>O saldo sai pronto</h2><p>Compras e pagamentos em ordem, com o saldo de cada dia. O pagamento quita primeiro o que vence antes, e você vê o que ele quitou.</p></li>
+<li><h2>Você sabe quem atrasou</h2><p>Total a receber, vencidos, o que vence em 7 dias, o que já entrou no mês e quem passou do limite combinado.</p></li>
+<li><h2>Cobrar sem constrangimento</h2><p>Três mensagens gentis, que você muda como quiser. O app abre o WhatsApp com nome, valor e Pix copia e cola. Quem envia é você.</p></li>
+<li><h2>Parcela fecha certinho</h2><p>R$ 100,00 em 3 vezes vira 33,34 + 33,33 + 33,33. Nenhum centavo some.</p></li>
+<li><h2>Erro se corrige, não se esconde</h2><p>O lançamento errado fica riscado no extrato, com a data e o motivo. Ninguém fica na dúvida depois.</p></li>
+</ul>
+
+<h2>Como funciona</h2>
+<ol class="steps">
+<li><strong>Cadastre o cliente.</strong> Só o nome é obrigatório. Já tem dívida no caderno? Coloque o valor e siga dali.</li>
+<li><strong>Anote compras e pagamentos.</strong> Com dia combinado, o app calcula o vencimento. Sem dia, a conta fica em aberto e nunca aparece como vencida.</li>
+<li><strong>Mande o lembrete ou o extrato.</strong> O extrato em PDF leva tudo o que foi anotado e o QR Code do seu Pix.</li>
+<li><strong>Feche o dia e o mês.</strong> Veja quanto vendeu fiado e quanto entrou em dinheiro, Pix e cartão. Dá para baixar em planilha.</li>
+</ol>
+
+<h2>O que ele não faz</h2>
+<ul>
+<li>Não calcula juros nem multa. O saldo é a soma do que você anotou.</li>
+<li>Não sabe se o Pix caiu: confira no banco e anote o pagamento.</li>
+<li>Não manda mensagem sozinho, não consulta nem negativa ninguém.</li>
+<li>Não emite nota fiscal e não substitui um comprovante assinado.</li>
+<li>Não copia seus dados para a nuvem. Se o celular se perder, só o backup que você guardou traz a caderneta de volta. O app lembra você de fazer.</li>
+<li>Não junta dois celulares na mesma caderneta. Cada aparelho tem a sua.</li>
+</ul>
+
+<h2>Os dados dos seus clientes</h2>
+<p>Nome, telefone e dívida ficam só no seu aparelho. O app não pede CPF de cliente e não cria lista de devedores para publicar. <a href="{{link:/dados-dos-clientes/}}">Veja os cuidados com os dados dos clientes</a>.</p>
+
+<h2>Quanto custa</h2>
+{{#sales}}<p>De graça para até 15 clientes, com compras e pagamentos à vontade. A versão completa, sem limite de clientes, custa R$ {{price}}: pagamento único, sem mensalidade. O que você já anotou continua seu nos dois casos: dá para ver, corrigir, baixar e apagar.</p>{{/sales}}
+{{^sales}}<p>Nada. Hoje todos os recursos estão liberados, sem limite de clientes.</p>{{/sales}}
